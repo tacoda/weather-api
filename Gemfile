@@ -63,3 +63,5 @@ group :test do
 end
 
 gem "knock", "~> 2.1"
+
+gem "jwt", "~> 1.5"

@@ -376,6 +376,7 @@ DEPENDENCIES
   debug
   importmap-rails
   jbuilder
+  jwt (~> 1.5)
   kamal
   knock (~> 2.1)
   propshaft
