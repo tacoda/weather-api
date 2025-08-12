@@ -8,6 +8,8 @@
 #     MovieGenre.find_or_create_by!(name: genre_name)
 #   end
 
+User.create(email: "tacoda@hey.com", password: "secret", password_confirmation: "secret")
+
 l = Location.create(name: "New York City")
 l.recordings.create(temperature: 32, status: "Cloudy")
 l.recordings.create(temperature: 34, status: "Rainy")

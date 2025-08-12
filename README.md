@@ -22,3 +22,11 @@ Things you may want to cover:
 * Deployment instructions
 
 * ...
+
+## Note
+
+New Rails API projects can be scaffolded with:
+
+```sh
+rails new weather --api
+```
