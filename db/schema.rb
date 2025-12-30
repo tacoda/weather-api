@@ -18,7 +18,6 @@ ActiveRecord::Schema[8.0].define(version: 2025_08_12_132441) do
   end
 
   create_table "recordings", force: :cascade do |t|
-    t.string "temp"
     t.integer "location_id", null: false
     t.integer "temperature"
     t.string "status"

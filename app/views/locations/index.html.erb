@@ -1,0 +1,114 @@
+<div id="locations">
+  <Login v-if="!state.token"></Login>
+  <div v-else>
+    <Temperature></Temperature>
+  </div>
+</div>
+
+<script type="text/x-template" id="login-template">
+  <form>
+    <input v-model="email" placeholder="Email">
+    <input v-model="password" type="password" placeholder="Password">
+    <button @click="submit">Login</button>
+  </form>
+</script>
+
+<script type="text/x-template" id="temperature-template">
+  <div>
+    <h1>{{ temperature }} F</h1>
+    <p>{{ location }}</p>
+  </div>
+</script>
+
+<script>
+const { createApp, reactive } = Vue
+
+const state = reactive({
+  token: localStorage.getItem('token')
+});
+
+const Login = {
+  template: "#login-template",
+  data() {
+    return {
+      email: "tacoda@hey.com",
+      password: "secret"
+    };
+  },
+  computed: {
+    isAuthenticated() {
+      return !!state.token;
+    }
+  },
+  methods: {
+    submit(event) {
+      event.preventDefault();
+      fetch('/api/v1/auth', {
+        method: 'POST',
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          user: {
+            email: this.email,
+            password: this.password
+          }
+        })
+      })
+      .then(response => response.json())
+      .then(data => {
+        localStorage.setItem('token', data.token);
+        state.token = data.token;
+      })
+      .catch(error => {
+        console.error('Login error:', error);
+      });
+    }
+  }
+};
+
+const Temperature = {
+  template: "#temperature-template",
+  data() {
+    return {
+      temperature: null,
+      location: null
+    };
+  },
+  created() {
+    this.fetchData();
+  },
+  methods: {
+    fetchData() {
+      fetch('/api/v1/locations/1', {
+        headers: {
+          "Authorization": `Bearer ${state.token}`,
+          "Content-Type": "application/json"
+        },
+      })
+      .then(response => response.json())
+      .then(json => json.data)
+      .then(data => {
+        this.temperature = data.attributes.current.temperature;
+        this.location = data.attributes.name;
+      })
+      .catch(error => {
+        console.error('FetchData error:', error);
+      });
+    }
+  }
+};
+
+const app = createApp({
+  data() {
+    return {
+      state
+    };
+  }
+});
+
+app.component("Login", Login);
+app.component("Temperature", Temperature);
+
+app.mount("#locations");
+</script>

@@ -67,3 +67,5 @@ gem "knock", "~> 2.1"
 gem "jwt", "~> 1.5"
 
 gem "devise", "~> 4.9"
+
+gem "active_model_serializers", "~> 0.10.15"
